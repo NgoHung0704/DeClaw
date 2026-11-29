@@ -10,6 +10,7 @@ new product-test or model-benchmark run.
 | CLI and agent | `declaw/main.py:chat`, `declaw/brain/repl.py:build_brain`, and `declaw/brain/loop.py` assemble model/tool execution. Chat uses process-local checkpointed conversations, numbered switching and same-thread follow-ups after recognized temporary model failures; see [chat policy](specs/2026-11-24-checkpointed-chat.md). |
 | Filesystem tools | `declaw/tools/registry.py` registers typed tools, confirmation, sanitizer and audit wrappers. |
 | Plugin host | `declaw/plugin_host/host.py` and `declaw_plugin_sdk/` implement supervised subprocesses and IPC. This is not an OS sandbox. |
+| Local database | CLI chat and both gateway launchers initialize async SQLite through `declaw/db/engine.py`. The locked runtime explicitly requests `sqlalchemy[asyncio]` so a frozen sync installs `greenlet` on macOS arm64. |
 | Document intelligence | `declaw/documents/session.py:build_document_stack` shares index/chat assembly; `plugins/builtin/doc-intel/` parses; core owns embedding, storage, retrieval and actions. |
 | Watcher | `declaw/documents/watcher.py` + `declaw/documents/worker.py`: gateway mode starts a loop-safe watcher handoff feeding ONE serialized indexing worker (retry 0s/30s/300s); CLI behavior unchanged; deletion/move reconcile. |
 | Memory | Components exist under `declaw/memory/`; `with_memory` is not in the default `build_brain` stack. Do not assume episodic memory is populated by chat. |

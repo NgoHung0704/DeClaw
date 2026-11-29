@@ -53,6 +53,7 @@ Checkboxes record delivered ticket scope, not enabled defaults, production readi
 - **Description**: Engine, session, baseline models for tasks/audit; Alembic init.
 - **Acceptance**: `alembic upgrade head` creates schema; CRUD smoke test passes.
 - **Maintenance (2026-10-25)**: Fixed cold `get_sessionmaker()` initialization deadlock without changing its API or singleton behavior. Added bounded subprocess regressions for factory-first and concurrent startup; see [Python baseline](docs/history/python-baseline-2026-10-25.md).
+- **Maintenance (2026-11-29)** requests SQLAlchemy’s asyncio extra in the locked runtime so `uv sync --frozen` installs `greenlet` on macOS arm64 and async schema startup can run.
 - **Dependencies**: DCL-004
 - **Estimate**: 0.5d
 
