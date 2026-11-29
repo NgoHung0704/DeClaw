@@ -37,6 +37,7 @@ from langgraph.prebuilt import ToolNode, tools_condition
 
 from declaw.brain.state import AgentState
 from declaw.log import logger
+from langgraph.checkpoint.base import BaseCheckpointSaver
 
 # Async "think" step: given the running message list, return the model's next
 # message. The model must already be aware of the available tools (e.g. via
@@ -103,6 +104,7 @@ def build_agent_graph(
     *,
     model: ThinkStepModel,
     tools: Sequence[BaseTool],
+    checkpointer: BaseCheckpointSaver[Any] | None = None,
 ) -> CompiledStateGraph[AgentState, Any, Any, Any]:
     """Compile the think -> tool-call -> observe loop.
 
@@ -125,4 +127,4 @@ def build_agent_graph(
     builder.add_conditional_edges("agent", tools_condition)
     builder.add_edge("tools", "agent")
 
-    return builder.compile()
+    return builder.compile(checkpointer=checkpointer)
