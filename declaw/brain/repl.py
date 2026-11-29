@@ -89,9 +89,9 @@ def build_brain(
     ``main.chat`` passes nothing and works as before.
     """
     selected = list(tools) if tools is not None else [echo]
-    model = build_ollama_model(selected)
-    model = with_context_window(model)
-    return build_agent_graph(model=model, tools=selected, checkpointer=InMemorySaver())
+    chat_model = build_ollama_model(selected, model=model, language=language)
+    chat_model = with_context_window(chat_model)
+    return build_agent_graph(model=chat_model, tools=selected, checkpointer=InMemorySaver())
 
 
 def make_console_confirmation_provider(
